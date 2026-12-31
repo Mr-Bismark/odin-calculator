@@ -12,22 +12,22 @@
       <div class="keys">
         <button id="clear">AC</button>
         <button id="backspace">&#9003;</button>
-        <button>7</button>
-        <button>8</button>
-        <button>9</button>
-        <button class="operator">&divide;</button>
-        <button>4</button>
-        <button>5</button>
-        <button>6</button>
-        <button class="operator">&times;</button>
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button class="operator">&minus;</button>
-        <button>0</button>
-        <button>.</button>
-        <button id="equal">&equals;</button>
-        <button class="operator">&plus;</button>
+        <button onclick="getInput(7)">7</button>
+        <button onclick="getInput(8)">8</button>
+        <button onclick="getInput(9)">9</button>
+        <button class="operator" onclick="getInput('/')">&divide;</button>
+        <button onclick="getInput(4)">4</button>
+        <button onclick="getInput(5)">5</button>
+        <button onclick="getInput(6)">6</button>
+        <button class="operator" onclick="getInput('*')">&times;</button>
+        <button onclick="getInput(1)">1</button>
+        <button onclick="getInput(2)">2</button>
+        <button onclick="getInput(3)">3</button>
+        <button class="operator" onclick="getInput('-')">&minus;</button>
+        <button onclick="getInput(0)">0</button>
+        <button onclick="getInput('.')">.</button>
+        <button id="equal" onclick="calculate()">&equals;</button>
+        <button class="operator" onclick="getInput('+')">&plus;</button>
       </div>
     </div>
 
