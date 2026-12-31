@@ -32,7 +32,7 @@ function divide(a, b) {
 // }
 
 let expression = [null, "", null];
-function evaluate(expression) {
+function calculate() {
   const calculation = {
     val1: expression[0],
     operator: expression[1],
@@ -59,5 +59,17 @@ function evaluate(expression) {
     },
   };
   calculation.operate();
-  return calculation.ans;
+  console.log(calculation.ans);
+}
+
+function getInput(val) {
+  if (!expression[0] && typeof val == "number") {
+    expression[0] = val;
+  } else if (!expression[2] && typeof val == "number") {
+    expression[2] = val;
+  }
+
+  if (!expression[1] && typeof val == "string") {
+    expression[1] = val;
+  }
 }
