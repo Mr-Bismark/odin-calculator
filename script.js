@@ -97,3 +97,8 @@ function showAnswer(ans) {
     screen.style.fontSize = "1.5em";
   }
 }
+
+function clearScreen() {
+  screen.textContent = ``;
+  expression = [null, "", null];
+}
