@@ -1,3 +1,5 @@
+const screen = document.querySelector(".display");
+
 function add(a, b) {
   return a + b;
 }
@@ -53,13 +55,14 @@ function calculate() {
           this.ans = multiply(this.val1, this.val2);
           break;
         default:
-          this.ans = 0;
+          this.ans = this.val1 != null ? this.val1 : 0;
+          this.ans = this.val2 != null ? this.val2 : this.val1;
           break;
       }
     },
   };
   calculation.operate();
-  console.log(calculation.ans);
+  showAnswer(calculation.ans);
 }
 
 function getInput(val) {
@@ -71,5 +74,26 @@ function getInput(val) {
 
   if (!expression[1] && typeof val == "string") {
     expression[1] = val;
+  }
+  updateDisplay();
+}
+
+function updateDisplay() {
+  let val = "";
+  for (each of expression) {
+    if (each != null) {
+      val += `${each} `;
+    }
+  }
+  if (val.length > 10) {
+    screen.style.fontSize = "1.5em";
+  }
+  screen.textContent = val;
+}
+
+function showAnswer(ans) {
+  screen.textContent = ans;
+  if (ans.toString().length > 10) {
+    screen.style.fontSize = "1.5em";
   }
 }
