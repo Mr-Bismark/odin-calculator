@@ -102,3 +102,14 @@ function clearScreen() {
   screen.textContent = ``;
   expression = [null, "", null];
 }
+
+function backspace() {
+  if (expression[2]) {
+    expression[2] = null;
+  } else if (expression[1]) {
+    expression[1] = "";
+  } else if (expression[0]) {
+    expression[0] = null;
+  }
+  updateDisplay();
+}
