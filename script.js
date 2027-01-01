@@ -53,7 +53,6 @@ let opPresent = false;
 
 function getInput(val) {
   if ((typeof val == "number" || val == ".") && !opPresent) {
-    val1 = "";
     val1 += val.toString();
     expression[0] = Number(val1);
   } else if ((typeof val == "number" || typeof val == "string") && opPresent) {
@@ -116,19 +115,42 @@ function updateState(operation) {
       opPresent = false;
       break;
     case "backspace":
-      if (expression[2] || expression[2] == 0 || isNaN(expression[2])) {
-        expression[2] = null;
-        val2 = "";
-        calculation.val2 = null;
+      if (expression[2] || expression[2] == 0) {
+        if (isNaN(expression[2]) || expression[2] == Infinity) {
+          expression[2] = null;
+        } else {
+          let op2 = expression[2].toString();
+          op2 = op2.slice(0, -1);
+          if (Number(op2) == 0) {
+            expression[2] = null;
+            calculation.val2 = null;
+            val2 = "";
+          } else {
+            expression[2] = Number(op2);
+            calculation.val2 = Number(op2);
+            val2 = op2.toString();
+          }
+        }
       } else if (expression[1]) {
         expression[1] = "";
         calculation.operator = "";
         opPresent = false;
-      } else if (expression[0] || expression[0] == 0 || isNaN(expression[0])) {
-        expression[0] = null;
-        val1 = "";
-        calculation.val1 = null;
-        calculation.ans = 0;
+      } else if (expression[0] || expression[0] == 0) {
+        if (isNaN(expression[0]) || expression[0] == Infinity) {
+          expression[0] = null;
+        } else {
+          let op1 = expression[0].toString();
+          op1 = op1.slice(0, -1);
+          if (Number(op1) == 0) {
+            expression[0] = null;
+            calculation.val1 = null;
+            val1 = "";
+          } else {
+            expression[0] = Number(op1);
+            calculation.val1 = Number(op1);
+            val1 = op1.toString();
+          }
+        }
       }
       break;
     case "calculate":
