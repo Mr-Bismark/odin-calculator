@@ -91,7 +91,7 @@ function updateDisplay() {
       val += `${each} `;
     }
   }
-  if (val.length > 10) {
+  if (val.length > 15) {
     screen.style.fontSize = "1.5em";
   } else {
     screen.style.fontSize = "2.5em";
@@ -101,7 +101,7 @@ function updateDisplay() {
 
 function showAnswer(ans) {
   screen.textContent = ans;
-  if (ans.toString().length > 10) {
+  if (ans.toString().length > 15) {
     screen.style.fontSize = "1.5em";
   }
 }
