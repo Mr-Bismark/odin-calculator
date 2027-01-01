@@ -62,6 +62,15 @@ function calculate() {
     },
   };
   calculation.operate();
+  let v1 = calculation.val1;
+  v1 = calculation.ans;
+  let opt = calculation.operator;
+  opt = "";
+  let v2 = calculation.val2;
+  v2 = null;
+  expression = [v1, opt, v2];
+  val1 = v1;
+  val2 = "";
   showAnswer(calculation.ans);
 }
 
@@ -127,3 +136,18 @@ function backspace() {
   }
   updateDisplay();
 }
+
+// function updateState(operation){
+//     switch(operation){
+//         case "clear":
+//             break;
+//         case "backspace":
+//             break;
+//         case "calculate":
+//             break;
+//     }
+//     val1 = "";
+//     val2 = "";
+//     opPresent = false;
+//     expression = [null, "", null];
+// }
