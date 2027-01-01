@@ -65,15 +65,21 @@ function calculate() {
   showAnswer(calculation.ans);
 }
 
-function getInput(val) {
-  if (!expression[0] && typeof val == "number") {
-    expression[0] = val;
-  } else if (!expression[2] && typeof val == "number") {
-    expression[2] = val;
-  }
+// Global variables for operands
+let val1 = "";
+let val2 = "";
+let opPresent = false;
 
-  if (!expression[1] && typeof val == "string") {
+function getInput(val) {
+  if ((!expression[0] || typeof val == "number" || val == ".") && !opPresent) {
+    val1 += val.toString();
+    expression[0] = Number(val1);
+  } else if (typeof val == "number" || val == ".") {
+    val2 += val.toString();
+    expression[2] = Number(val2);
+  } else if (!expression[1] && typeof val == "string" && val != ".") {
     expression[1] = val;
+    opPresent = true;
   }
   updateDisplay();
 }
@@ -87,6 +93,8 @@ function updateDisplay() {
   }
   if (val.length > 10) {
     screen.style.fontSize = "1.5em";
+  } else {
+    screen.style.fontSize = "2.5em";
   }
   screen.textContent = val;
 }
