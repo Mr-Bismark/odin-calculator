@@ -53,6 +53,7 @@ let opPresent = false;
 
 function getInput(val) {
   if ((typeof val == "number" || val == ".") && !opPresent) {
+    val1 = "";
     val1 += val.toString();
     expression[0] = Number(val1);
   } else if ((typeof val == "number" || typeof val == "string") && opPresent) {
