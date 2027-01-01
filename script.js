@@ -74,11 +74,7 @@ function getInput(val) {
 
 function updateDisplay() {
   let val = "";
-  for (each of expression) {
-    if (each != null) {
-      val += `${each} `;
-    }
-  }
+  val += val1 + expression[1] + val2;
   if (val.length > 15) {
     screen.style.fontSize = "1.5em";
   } else {
