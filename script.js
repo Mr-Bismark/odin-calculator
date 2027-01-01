@@ -55,9 +55,16 @@ function getInput(val) {
   if ((!expression[0] || typeof val == "number" || val == ".") && !opPresent) {
     val1 += val.toString();
     expression[0] = Number(val1);
-  } else if (typeof val == "number" || val == ".") {
-    val2 += val.toString();
-    expression[2] = Number(val2);
+  } else if (typeof val == "number" || opPresent || val == ".") {
+    if (typeof val == "string" && val != ".") {
+      calculate();
+      calculation.operator = val;
+      expression[1] = val;
+      updateDisplay();
+    } else {
+      val2 += val.toString();
+      expression[2] = Number(val2);
+    }
   } else if (!expression[1] && typeof val == "string" && val != ".") {
     expression[1] = val;
     opPresent = true;
