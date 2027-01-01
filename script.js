@@ -55,12 +55,12 @@ function getInput(val) {
   if ((typeof val == "number" || val == ".") && !opPresent) {
     val1 += val.toString();
     expression[0] = Number(val1);
-  } else if ((typeof val == "number" && opPresent) || val == ".") {
-    if (typeof val == "string" && val != ".") {
+  } else if ((typeof val == "number" || typeof val == "string") && opPresent) {
+    if (typeof val == "string" && val != "." && expression[2] != null) {
       calculate();
       calculation.operator = val;
       expression[1] = val;
-      updateDisplay();
+      opPresent = true;
     } else {
       val2 += val.toString();
       expression[2] = Number(val2);
@@ -132,8 +132,9 @@ function updateState(operation) {
       calculation.operator = "";
       calculation.val2 = null;
       expression = [v1, "", null];
-      val1 = v1;
+      val1 = v1.toString();
       val2 = "";
+      opPresent = false;
       break;
   }
 }
