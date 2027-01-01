@@ -63,8 +63,12 @@ function getInput(val) {
       expression[1] = val;
       opPresent = true;
     } else {
-      val2 += val.toString();
-      expression[2] = Number(val2);
+      if (typeof val == "number" || val == 0 || val == ".") {
+        val2 += val.toString();
+        expression[2] = Number(val2);
+      } else {
+        expression[1] = val;
+      }
     }
   } else if (!expression[1] && typeof val == "string" && val != ".") {
     expression[1] = val;
