@@ -109,15 +109,21 @@ function showAnswer(ans) {
 function clearScreen() {
   screen.textContent = ``;
   expression = [null, "", null];
+  val1 = "";
+  val2 = "";
+  opPresent = false;
 }
 
 function backspace() {
   if (expression[2]) {
     expression[2] = null;
+    val2 = "";
   } else if (expression[1]) {
     expression[1] = "";
+    opPresent = false;
   } else if (expression[0]) {
     expression[0] = null;
+    val1 = "";
   }
   updateDisplay();
 }
