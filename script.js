@@ -115,7 +115,7 @@ function updateState(operation) {
       opPresent = false;
       break;
     case "backspace":
-      if (expression[2]) {
+      if (expression[2] || isNaN(expression[2])) {
         expression[2] = null;
         val2 = "";
         calculation.val2 = null;
@@ -123,7 +123,7 @@ function updateState(operation) {
         expression[1] = "";
         calculation.operator = "";
         opPresent = false;
-      } else if (expression[0]) {
+      } else if (expression[0] || isNaN(expression[0])) {
         expression[0] = null;
         val1 = "";
         calculation.val1 = null;
