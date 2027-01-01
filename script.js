@@ -39,7 +39,7 @@ function calculate() {
     }
   }
   operate();
-  if (calculation.ans) {
+  if (calculation.ans || calculation.ans == 0) {
     showAnswer(calculation.ans);
   }
 
@@ -52,10 +52,10 @@ let val2 = "";
 let opPresent = false;
 
 function getInput(val) {
-  if ((!expression[0] || typeof val == "number" || val == ".") && !opPresent) {
+  if ((typeof val == "number" || val == ".") && !opPresent) {
     val1 += val.toString();
     expression[0] = Number(val1);
-  } else if (typeof val == "number" || opPresent || val == ".") {
+  } else if ((typeof val == "number" && opPresent) || val == ".") {
     if (typeof val == "string" && val != ".") {
       calculate();
       calculation.operator = val;
